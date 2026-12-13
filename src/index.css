@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+:root,
+.light {
+  --background: #fafafa;
+  --foreground: #0b0b0b;
+  --card: #f0f0f0;
+  --card-elevated: #e8e8e8;
+  --secondary: #e8e8e8;
+  --muted: #e6e6e6;
+  --muted-foreground: #444752;
+  --border: #d7d7d7;
+  --border-strong: rgba(11, 11, 11, 0.16);
+  --pill-bg: #ffffff;
+  --pill-bg-hover: #f1f3fc;
+  --pill-border: rgba(11, 11, 11, 0.18);
+  --pill-text: #111216;
+  --primary: #2e48e9;
+  --primary-foreground: #fafafa;
+  --dither-ink: #2e48e9;
+  --dither-paper: #fafafa;
+  --dither-bloom: 0.55;
+  --dither-cell: 3px;
+
+  --dither-blue: #0078cb;
+  --dither-purple: #863ad2;
+  --dither-green: #0a924b;
+  --dither-pink: #d12c80;
+  --dither-orange: #d76900;
+  --dither-red: #d01d21;
+  --dither-grey: #717171;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #fafafa;
+  --card: #131313;
+  --card-elevated: #171717;
+  --secondary: #1b1b1b;
+  --muted: #1b1b1b;
+  --muted-foreground: #b2b5bf;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --pill-bg: rgba(255, 255, 255, 0.08);
+  --pill-bg-hover: rgba(255, 255, 255, 0.13);
+  --pill-border: rgba(255, 255, 255, 0.14);
+  --pill-text: #f4f5f8;
+  --primary: #859dff;
+  --primary-foreground: #070a14;
+  --dither-ink: #859dff;
+  --dither-paper: #000000;
+  --dither-bloom: 1;
+  --dither-cell: 3px;
+
+  --dither-blue: #3faff3;
+  --dither-purple: #b77df8;
+  --dither-green: #4fd57f;
+  --dither-pink: #fa78b2;
+  --dither-orange: #fea247;
+  --dither-red: #fc5855;
+  --dither-grey: #929292;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --font-sans: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Signature dithercn container wrapper */
+.dcn-container {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .dcn-container {
+    padding-inline: 28px;
+  }
+}
+
+/* Signature dithercn bento surface */
+.dcn-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dcn-card:hover {
+  border-color: var(--border-strong);
+}
+
+/* Signature dithercn primary button with Bayer bottom-edge fade & OKLab bloom */
+.dcn-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 44px;
+  padding-inline: 22px;
+  border-radius: 9999px;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  filter: drop-shadow(0 0 18px color-mix(in oklab, var(--dither-ink) calc(var(--dither-bloom, 1) * 34%), transparent));
+  transition:
+    transform 120ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 180ms ease;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.dcn-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 12px;
+  pointer-events: none;
+  opacity: 0.32;
+  background-color: #000000;
+  -webkit-mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='0' width='1' height='1' fill='%23fff' opacity='.5'/%3E%3Crect x='0' y='2' width='1' height='1' fill='%23fff' opacity='.5'/%3E%3C/svg%3E"),
+    linear-gradient(to top, #000 0%, transparent 100%);
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='0' width='1' height='1' fill='%23fff' opacity='.5'/%3E%3Crect x='0' y='2' width='1' height='1' fill='%23fff' opacity='.5'/%3E%3C/svg%3E"),
+    linear-gradient(to top, #000 0%, transparent 100%);
+  -webkit-mask-size: 6px 6px, 100% 100%;
+  mask-size: 6px 6px, 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.dcn-btn-primary:hover {
+  filter: drop-shadow(0 0 26px color-mix(in oklab, var(--dither-ink) calc(var(--dither-bloom, 1) * 52%), transparent));
+  transform: translateY(-1px);
+}
+
+.dcn-btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* Signature dithercn ghost / secondary pill button */
+.dcn-btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 44px;
+  padding-inline: 20px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fafafa;
+  font-weight: 500;
+  font-size: 0.88rem;
+  letter-spacing: -0.01em;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 100ms ease;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.dcn-btn-secondary::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 10px;
+  pointer-events: none;
+  opacity: 0;
+  background-color: var(--primary);
+  -webkit-mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23fff'/%3E%3C/svg%3E"),
+    linear-gradient(to top, #000 0%, transparent 100%);
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23fff'/%3E%3C/svg%3E"),
+    linear-gradient(to top, #000 0%, transparent 100%);
+  -webkit-mask-size: 6px 6px, 100% 100%;
+  mask-size: 6px 6px, 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  transition: opacity 200ms ease;
+}
+
+.dcn-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(133, 157, 255, 0.45);
+}
+
+.dcn-btn-secondary:hover::after {
+  opacity: 0.7;
+}
+
+.dcn-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* Subtle dithered bottom edge for cards/pills */
+.dcn-dither-swatch {
+  background-color: var(--swatch-color, var(--primary));
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='1' width='1' height='1' fill='%23fff'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='1' width='1' height='1' fill='%23fff'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-size: 6px 6px;
+  mask-size: 6px 6px;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--muted-foreground) 26%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+}
+
+@keyframes eyt-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes dcn-caret {
+  50% {
+    visibility: hidden;
+  }
+}
