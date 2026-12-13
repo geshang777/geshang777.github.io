@@ -148,44 +148,44 @@ export const ExperienceAndHonors: React.FC = () => {
         id="honors"
         footer={
           <footer className="py-8">
-            <div className="dcn-container flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
-              <span className="text-xs font-mono text-[var(--muted-foreground)]/70">
+            <div className="dcn-container grid grid-cols-1 sm:grid-cols-3 items-center sm:items-end gap-6">
+              <span className="text-xs font-mono text-[var(--muted-foreground)]/70 sm:justify-self-start">
                 © {new Date().getFullYear()} {PROFILE.name}
               </span>
 
-              <div className="flex flex-col items-start sm:items-end gap-3.5">
+              <div className="justify-self-center">
                 <VisitorDotMap />
+              </div>
 
-                <div className="flex items-center gap-4 text-[var(--muted-foreground)]/70">
-                  <a
-                    href={PROFILE.scholarUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Google Scholar"
-                    title="Google Scholar"
-                    className="hover:text-[var(--foreground)] transition-colors"
-                  >
-                    <GoogleScholarIcon className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={PROFILE.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    title="GitHub"
-                    className="hover:text-[var(--foreground)] transition-colors"
-                  >
-                    <Github className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    aria-label="Email"
-                    title="Email"
-                    className="hover:text-[var(--foreground)] transition-colors"
-                  >
-                    <Mail className="w-4 h-4" />
-                  </a>
-                </div>
+              <div className="flex items-center gap-4 text-[var(--muted-foreground)]/70 sm:justify-self-end">
+                <a
+                  href={PROFILE.scholarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Google Scholar"
+                  title="Google Scholar"
+                  className="hover:text-[var(--foreground)] transition-colors"
+                >
+                  <GoogleScholarIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  className="hover:text-[var(--foreground)] transition-colors"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  aria-label="Email"
+                  title="Email"
+                  className="hover:text-[var(--foreground)] transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
               </div>
             </div>
           </footer>
