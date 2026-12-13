@@ -78,14 +78,14 @@ export const PROFILE = {
 };
 
 /**
- * ClustrMaps visitor tracking configuration.
- * Register https://geshang777.github.io/ at https://clustrmaps.com/add
+ * MapMyVisitors visitor tracking configuration.
+ * Register https://geshang777.github.io/ at https://mapmyvisitors.com/
  * and paste the `d=` token from the generated embed script here.
  */
-export const CLUSTRMAPS_CONFIG = {
-  /** The `d=` parameter from //clustrmaps.com/map_v2.js?d=YOUR_TOKEN */
+export const MAPMYVISITORS_CONFIG = {
+  /** The `d=` parameter from //mapmyvisitors.com/map.js?d=YOUR_TOKEN */
   siteId: '',
-  /** Optional direct ClustrMaps public stats page URL (auto-detected from script if empty) */
+  /** Optional direct MapMyVisitors public stats page URL (auto-detected from script if empty) */
   statsUrl: '',
 };
 

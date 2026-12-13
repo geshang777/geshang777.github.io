@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { CLUSTRMAPS_CONFIG } from '../data/profile';
+import { MAPMYVISITORS_CONFIG } from '../data/profile';
 import { DotMap, type DotMapArc, type DotMapMarker, type LatLon } from './dither/DotMap';
 
 const SHANGHAI: LatLon = [31.23, 121.47];
@@ -15,43 +15,43 @@ interface VisitorGeo {
 
 /**
  * Displays the authentic dithercn.dev DotMap in the lower-right of Honors,
- * wired to ClustrMaps for real visitor counting and analytics + live current-visitor pin.
+ * wired to MapMyVisitors for real visitor counting and analytics + live current-visitor pin.
  */
 export const VisitorDotMap: React.FC = () => {
-  const clustrHostRef = useRef<HTMLDivElement | null>(null);
+  const trackerHostRef = useRef<HTMLDivElement | null>(null);
   const [visitorGeo, setVisitorGeo] = useState<VisitorGeo | null>(null);
-  const [clustrLink, setClustrLink] = useState<string>(CLUSTRMAPS_CONFIG.statsUrl);
-  const [clustrViews, setClustrViews] = useState<string | null>(null);
+  const [statsLink, setStatsLink] = useState<string>(MAPMYVISITORS_CONFIG.statsUrl);
+  const [visitCount, setVisitCount] = useState<string | null>(null);
 
-  // 1. Mount official ClustrMaps tracking script headlessly when siteId is configured
+  // 1. Mount official MapMyVisitors tracking script headlessly when siteId is configured
   useEffect(() => {
-    const siteId = CLUSTRMAPS_CONFIG.siteId.trim();
-    const host = clustrHostRef.current;
+    const siteId = MAPMYVISITORS_CONFIG.siteId.trim();
+    const host = trackerHostRef.current;
     if (!siteId || !host) return;
 
     host.innerHTML = '';
     const script = document.createElement('script');
     script.type = 'text/javascript';
-    script.id = 'clustrmaps';
+    script.id = 'mapmyvisitors';
     script.async = true;
-    script.src = `https://clustrmaps.com/map_v2.js?d=${encodeURIComponent(siteId)}&cl=859dff&w=a&t=tt`;
+    script.src = `https://mapmyvisitors.com/map.js?d=${encodeURIComponent(siteId)}&cl=859dff&w=a&t=tt`;
     host.appendChild(script);
 
-    const inspectClustrDom = () => {
-      const anchor = host.querySelector<HTMLAnchorElement>('a[href*="clustrmaps.com/site/"]');
+    const inspectTrackerDom = () => {
+      const anchor = host.querySelector<HTMLAnchorElement>('a[href*="mapmyvisitors.com/web/"]');
       if (anchor?.href) {
-        setClustrLink(anchor.href);
+        setStatsLink(anchor.href);
       }
       const text = host.textContent?.trim() ?? '';
       const match = text.match(/([\d,]+)\s*(?:pageviews?|visits?)/i);
       if (match?.[1]) {
-        setClustrViews(match[1]);
+        setVisitCount(match[1]);
       }
     };
 
-    const observer = new MutationObserver(inspectClustrDom);
+    const observer = new MutationObserver(inspectTrackerDom);
     observer.observe(host, { childList: true, subtree: true, characterData: true });
-    const timer = window.setTimeout(inspectClustrDom, 2500);
+    const timer = window.setTimeout(inspectTrackerDom, 2500);
 
     return () => {
       window.clearTimeout(timer);
@@ -137,8 +137,8 @@ export const VisitorDotMap: React.FC = () => {
     ];
   }, [visitorGeo, isVisitorDistinct]);
 
-  const isConfigured = CLUSTRMAPS_CONFIG.siteId.trim().length > 0;
-  const targetHref = clustrLink || (isConfigured ? 'https://clustrmaps.com/' : 'https://clustrmaps.com/add');
+  const isConfigured = MAPMYVISITORS_CONFIG.siteId.trim().length > 0;
+  const targetHref = statsLink || 'https://mapmyvisitors.com/';
   const visitorLabel = visitorGeo?.city || visitorGeo?.country;
 
   return (
@@ -150,8 +150,8 @@ export const VisitorDotMap: React.FC = () => {
             className="h-1.5 w-1.5 rounded-full bg-[var(--dither-ink)]"
           />
           <span>Visitors</span>
-          {clustrViews && (
-            <span className="tabular-nums text-[var(--foreground)]">· {clustrViews}</span>
+          {visitCount && (
+            <span className="tabular-nums text-[var(--foreground)]">· {visitCount}</span>
           )}
         </div>
 
@@ -161,12 +161,12 @@ export const VisitorDotMap: React.FC = () => {
           rel="noopener noreferrer"
           title={
             isConfigured
-              ? 'View full ClustrMaps visitor statistics'
-              : 'Connect ClustrMaps site token'
+              ? 'View full MapMyVisitors statistics'
+              : 'Connect MapMyVisitors site token'
           }
           className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[var(--muted-foreground)]/80 hover:text-[var(--dither-ink)] transition-colors"
         >
-          <span>{visitorLabel ? `${visitorLabel} · ClustrMaps` : 'ClustrMaps'}</span>
+          <span>{visitorLabel ? `${visitorLabel} · MapMyVisitors` : 'MapMyVisitors'}</span>
           <ExternalLink className="h-2.5 w-2.5 opacity-70" />
         </a>
       </div>
@@ -175,7 +175,7 @@ export const VisitorDotMap: React.FC = () => {
         href={targetHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Open ClustrMaps visitor map"
+        aria-label="Open MapMyVisitors visitor map"
         className="block rounded-[16px] p-2.5 -m-2.5 transition-colors duration-200 hover:bg-[var(--foreground)]/[0.035]"
       >
         <DotMap
@@ -186,13 +186,13 @@ export const VisitorDotMap: React.FC = () => {
           halo={16}
           color="var(--dither-grey)"
           accent="var(--dither-ink)"
-          title="ClustrMaps visitor dot map"
+          title="MapMyVisitors visitor dot map"
         />
       </a>
 
-      {/* Headless ClustrMaps script mount (records visits cleanly without visual widget clutter) */}
+      {/* Headless MapMyVisitors script mount (records visits cleanly without visual widget clutter) */}
       <div
-        ref={clustrHostRef}
+        ref={trackerHostRef}
         aria-hidden="true"
         className="pointer-events-none fixed -left-[9999px] top-0 h-px w-px overflow-hidden opacity-0"
       />
