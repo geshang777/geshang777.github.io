@@ -11,6 +11,7 @@ import {
   TikTokLogo,
 } from './BrandLogos';
 import { SectionStage } from './SectionStage';
+import { VisitorDotMap } from './VisitorDotMap';
 
 export const ExperienceAndHonors: React.FC = () => {
   return (
@@ -212,30 +213,36 @@ export const ExperienceAndHonors: React.FC = () => {
                 </ul>
               </div>
 
-              {/* Competitions & Awards — single column, line-free */}
-              <div className="space-y-4">
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
-                  Competitions &amp; Awards
-                </h3>
-                <ul className="space-y-3.5">
-                  {COMPETITIONS.map((c) => (
-                    <li
-                      key={c.name}
-                      className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6"
-                    >
-                      <span className="text-[16px] text-[var(--foreground)]">{c.name}</span>
-                      <span
-                        className={`font-mono text-xs shrink-0 ${
-                          c.tier === 'international'
-                            ? 'text-[var(--dither-ink)] font-medium'
-                            : 'text-[var(--muted-foreground)]'
-                        }`}
+              {/* Bottom row: Competitions & Awards (left) + ClustrMaps DotMap (lower-right) */}
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-end">
+                <div className="md:col-span-6 space-y-4">
+                  <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
+                    Competitions &amp; Awards
+                  </h3>
+                  <ul className="space-y-3.5">
+                    {COMPETITIONS.map((c) => (
+                      <li
+                        key={c.name}
+                        className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4"
                       >
-                        {c.award}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                        <span className="text-[16px] text-[var(--foreground)]">{c.name}</span>
+                        <span
+                          className={`font-mono text-xs shrink-0 ${
+                            c.tier === 'international'
+                              ? 'text-[var(--dither-ink)] font-medium'
+                              : 'text-[var(--muted-foreground)]'
+                          }`}
+                        >
+                          {c.award}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="md:col-span-6">
+                  <VisitorDotMap />
+                </div>
               </div>
             </div>
           </div>

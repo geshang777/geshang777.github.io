@@ -283,3 +283,41 @@
     visibility: hidden;
   }
 }
+
+@keyframes dcn-dot-map-pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+@keyframes dcn-dot-map-run {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.dcn-dot-map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dcn-dot-map-pulse 2.8s cubic-bezier(0.23, 1, 0.32, 1) infinite both;
+}
+
+.dcn-dot-map-run {
+  animation: dcn-dot-map-run 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcn-dot-map-pulse,
+  .dcn-dot-map-run {
+    animation: none;
+    opacity: 0;
+  }
+}
