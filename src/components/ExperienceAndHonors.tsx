@@ -213,9 +213,9 @@ export const ExperienceAndHonors: React.FC = () => {
                 </ul>
               </div>
 
-              {/* Bottom row: Competitions & Awards (left) + ClustrMaps DotMap (lower-right) */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-end">
-                <div className="md:col-span-6 space-y-4">
+              {/* Bottom row: Competitions & Awards (left) + compact DotMap (lower-right) */}
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 lg:gap-12">
+                <div className="flex-1 space-y-4">
                   <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
                     Competitions &amp; Awards
                   </h3>
@@ -223,7 +223,7 @@ export const ExperienceAndHonors: React.FC = () => {
                     {COMPETITIONS.map((c) => (
                       <li
                         key={c.name}
-                        className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4"
+                        className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6"
                       >
                         <span className="text-[16px] text-[var(--foreground)]">{c.name}</span>
                         <span
@@ -240,7 +240,7 @@ export const ExperienceAndHonors: React.FC = () => {
                   </ul>
                 </div>
 
-                <div className="md:col-span-6">
+                <div className="self-end">
                   <VisitorDotMap />
                 </div>
               </div>

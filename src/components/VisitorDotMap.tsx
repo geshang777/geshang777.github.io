@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink } from 'lucide-react';
 import { MAPMYVISITORS_CONFIG } from '../data/profile';
 import { DotMap, type DotMapArc, type DotMapMarker, type LatLon } from './dither/DotMap';
 
@@ -236,50 +235,30 @@ export const VisitorDotMap: React.FC = () => {
   const targetHref = statsLink || 'https://mapmyvisitors.com/web/1ca1f';
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-full bg-[var(--dither-ink)]"
-          />
-          <span>Visitors</span>
-          {visitText && (
-            <span className="normal-case tracking-normal tabular-nums text-[var(--foreground)]">
-              · {visitText}
-            </span>
-          )}
-        </div>
-
-        <a
-          href={targetHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          title="View full MapMyVisitors statistics"
-          className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[var(--muted-foreground)]/80 hover:text-[var(--dither-ink)] transition-colors"
-        >
-          <span>MapMyVisitors</span>
-          <ExternalLink className="h-2.5 w-2.5 opacity-70" />
-        </a>
-      </div>
-
+    <div className="w-[152px] sm:w-[164px] shrink-0">
       <a
         href={targetHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Open MapMyVisitors visitor statistics"
-        className="block rounded-[16px] p-2.5 -m-2.5 transition-colors duration-200 hover:bg-[var(--foreground)]/[0.035]"
+        aria-label={visitText ? `Visitor map: ${visitText}` : 'Open visitor map'}
+        title="View visitor statistics"
+        className="group block rounded-[12px] p-1.5 -m-1.5 transition-colors duration-200 hover:bg-[var(--foreground)]/[0.035]"
       >
         <DotMap
           markers={markers}
           arcs={arcs}
-          columns={128}
+          columns={92}
           shape="square"
-          halo={15}
+          halo={18}
           color="var(--dither-grey)"
           accent="var(--dither-ink)"
-          title="MapMyVisitors visitor dot map"
+          title="Visitor dot map"
         />
+        {visitText && (
+          <div className="mt-1.5 text-right font-mono text-[10px] leading-none tabular-nums text-[var(--muted-foreground)]/80 group-hover:text-[var(--dither-ink)] transition-colors">
+            {visitText}
+          </div>
+        )}
       </a>
 
       {/* Offscreen 300x160 MapMyVisitors mount so map.js computes full layout & populates real visitor dots/counts */}
