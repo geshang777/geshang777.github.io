@@ -199,13 +199,13 @@ export const ExperienceAndHonors: React.FC = () => {
               </h2>
             </div>
 
-            <div className="lg:col-span-9 space-y-12">
+            <div className="lg:col-span-9 pt-5 sm:pt-6 space-y-12">
               {/* Scholarships — single column, line-free */}
               <div className="space-y-4">
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
                   Scholarships
                 </h3>
-                <ul className="space-y-3.5">
+                <ul className="space-y-3.5 lg:max-w-[calc(66.6667%-1rem)]">
                   {SCHOLARSHIPS.map((title) => (
                     <li
                       key={title}
@@ -222,7 +222,7 @@ export const ExperienceAndHonors: React.FC = () => {
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
                   Competitions &amp; Awards
                 </h3>
-                <ul className="space-y-3.5">
+                <ul className="space-y-3.5 lg:max-w-[calc(66.6667%-1rem)]">
                   {COMPETITIONS.map((c) => (
                     <li
                       key={c.name}

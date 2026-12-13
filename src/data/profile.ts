@@ -307,7 +307,7 @@ export const EDUCATION: EducationItem[] = [
   {
     institution: 'Fudan University',
     ranking: 'QS #26',
-    period: '2023.09 — Present',
+    period: '2023.09 — 2026.06',
     degree: "Master's Degree, Artificial Intelligence",
     lab: 'FVL Lab',
     labUrl: LINKS.fvlLab,

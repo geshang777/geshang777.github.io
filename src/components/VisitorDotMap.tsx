@@ -261,10 +261,12 @@ export const VisitorDotMap: React.FC = () => {
         )}
       </a>
 
-      {/* Offscreen 300x160 MapMyVisitors mount so map.js computes full layout & populates real visitor dots/counts */}
+      {/* Offscreen 300x160 MapMyVisitors mount isolated from focus & layout anchoring */}
       <div
         ref={trackerHostRef}
         aria-hidden="true"
+        tabIndex={-1}
+        style={{ contain: 'strict' }}
         className="pointer-events-none fixed -left-[9999px] top-0 h-[160px] w-[300px] overflow-hidden opacity-0"
       />
     </div>

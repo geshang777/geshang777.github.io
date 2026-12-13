@@ -11,6 +11,7 @@ import { ExperienceAndHonors } from './components/ExperienceAndHonors';
 import { ByteDanceLogo, GoogleScholarIcon, TikTokLogo } from './components/BrandLogos';
 
 const PAGE_SECTIONS = ['top', 'biography', 'publications', 'experience', 'education', 'honors'] as const;
+const FULL_SLIDE_SECTIONS = ['top', 'biography', 'experience', 'education', 'honors'] as const;
 const NAV_SECTIONS = ['biography', 'publications', 'experience', 'education', 'honors'] as const;
 
 export function App() {
@@ -23,6 +24,7 @@ export function App() {
   const bodyScrollRef = useRef<number>(0);
   const animRafRef = useRef<number | null>(null);
   const isAnimatingRef = useRef<boolean>(false);
+  const settledSlideRef = useRef<string | null>('top');
   const gestureStateRef = useRef<{
     locked: boolean;
     lastEventTime: number;
@@ -110,6 +112,7 @@ export function App() {
     (sectionId: string, alignBottom = false) => {
       const el = document.getElementById(sectionId);
       if (!el) return;
+      settledSlideRef.current = sectionId === 'publications' ? null : sectionId;
       const top = el.getBoundingClientRect().top + window.scrollY;
       if (alignBottom) {
         const bottomTarget = top + el.offsetHeight - window.innerHeight;
@@ -153,11 +156,60 @@ export function App() {
         }
       }
       setActiveSection(current);
+
+      // Remember if the user is settled on a full-screen 100svh slide so tab switch / resize never drifts it
+      if (!isAnimatingRef.current) {
+        if (current === 'publications') {
+          settledSlideRef.current = null;
+        } else {
+          for (const id of FULL_SLIDE_SECTIONS) {
+            const el = document.getElementById(id);
+            if (el) {
+              const elTop = Math.round(el.getBoundingClientRect().top + sy);
+              if (Math.abs(sy - elTop) < 32) {
+                settledSlideRef.current = id;
+                break;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    const keepSlideAligned = () => {
+      if (isAnimatingRef.current || window.innerWidth < 768) return;
+      const slideId = settledSlideRef.current;
+      if (!slideId) return;
+      const el = document.getElementById(slideId);
+      if (!el) return;
+      const targetTop = Math.round(el.getBoundingClientRect().top + window.scrollY);
+      if (Math.abs(window.scrollY - targetTop) > 2) {
+        window.scrollTo(0, targetTop);
+      }
+    };
+
+    let restoreTimer: number | null = null;
+    const onVisibilityOrFocus = () => {
+      if (document.visibilityState === 'visible') {
+        keepSlideAligned();
+        requestAnimationFrame(keepSlideAligned);
+        if (restoreTimer !== null) window.clearTimeout(restoreTimer);
+        restoreTimer = window.setTimeout(keepSlideAligned, 80);
+      }
     };
 
     updateActive();
     window.addEventListener('scroll', updateActive, { passive: true });
-    return () => window.removeEventListener('scroll', updateActive);
+    window.addEventListener('resize', keepSlideAligned, { passive: true });
+    window.addEventListener('focus', onVisibilityOrFocus, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityOrFocus);
+    return () => {
+      if (restoreTimer !== null) window.clearTimeout(restoreTimer);
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', keepSlideAligned);
+      window.removeEventListener('focus', onVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', onVisibilityOrFocus);
+    };
   }, [theme]);
 
   // Unified, zero-overshoot wheel controller:
