@@ -84,9 +84,9 @@ export const PROFILE = {
  */
 export const MAPMYVISITORS_CONFIG = {
   /** The `d=` parameter from //mapmyvisitors.com/map.js?d=YOUR_TOKEN */
-  siteId: '',
-  /** Optional direct MapMyVisitors public stats page URL (auto-detected from script if empty) */
-  statsUrl: '',
+  siteId: 'BXo3GoewnpTA9BKUKvfzsqDZLEdTwGm85_YzX0vYduY',
+  /** Direct MapMyVisitors public stats page URL */
+  statsUrl: 'https://mapmyvisitors.com/web/1ca1f',
 };
 
 export const PUBLICATIONS: Publication[] = [
