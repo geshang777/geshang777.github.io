@@ -148,40 +148,44 @@ export const ExperienceAndHonors: React.FC = () => {
         id="honors"
         footer={
           <footer className="py-8">
-            <div className="dcn-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="dcn-container flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
               <span className="text-xs font-mono text-[var(--muted-foreground)]/70">
                 © {new Date().getFullYear()} {PROFILE.name}
               </span>
 
-              <div className="flex items-center gap-4 text-[var(--muted-foreground)]/70">
-                <a
-                  href={PROFILE.scholarUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Google Scholar"
-                  title="Google Scholar"
-                  className="hover:text-[var(--foreground)] transition-colors"
-                >
-                  <GoogleScholarIcon className="w-4 h-4" />
-                </a>
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  title="GitHub"
-                  className="hover:text-[var(--foreground)] transition-colors"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  aria-label="Email"
-                  title="Email"
-                  className="hover:text-[var(--foreground)] transition-colors"
-                >
-                  <Mail className="w-4 h-4" />
-                </a>
+              <div className="flex flex-col items-start sm:items-end gap-3.5">
+                <VisitorDotMap />
+
+                <div className="flex items-center gap-4 text-[var(--muted-foreground)]/70">
+                  <a
+                    href={PROFILE.scholarUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Google Scholar"
+                    title="Google Scholar"
+                    className="hover:text-[var(--foreground)] transition-colors"
+                  >
+                    <GoogleScholarIcon className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    title="GitHub"
+                    className="hover:text-[var(--foreground)] transition-colors"
+                  >
+                    <Github className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    aria-label="Email"
+                    title="Email"
+                    className="hover:text-[var(--foreground)] transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                  </a>
+                </div>
               </div>
             </div>
           </footer>
@@ -213,36 +217,30 @@ export const ExperienceAndHonors: React.FC = () => {
                 </ul>
               </div>
 
-              {/* Bottom row: Competitions & Awards (left) + compact DotMap (lower-right) */}
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 lg:gap-12">
-                <div className="flex-1 space-y-4">
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
-                    Competitions &amp; Awards
-                  </h3>
-                  <ul className="space-y-3.5">
-                    {COMPETITIONS.map((c) => (
-                      <li
-                        key={c.name}
-                        className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6"
+              {/* Competitions & Awards — single column, line-free */}
+              <div className="space-y-4">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
+                  Competitions &amp; Awards
+                </h3>
+                <ul className="space-y-3.5">
+                  {COMPETITIONS.map((c) => (
+                    <li
+                      key={c.name}
+                      className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6"
+                    >
+                      <span className="text-[16px] text-[var(--foreground)]">{c.name}</span>
+                      <span
+                        className={`font-mono text-xs shrink-0 ${
+                          c.tier === 'international'
+                            ? 'text-[var(--dither-ink)] font-medium'
+                            : 'text-[var(--muted-foreground)]'
+                        }`}
                       >
-                        <span className="text-[16px] text-[var(--foreground)]">{c.name}</span>
-                        <span
-                          className={`font-mono text-xs shrink-0 ${
-                            c.tier === 'international'
-                              ? 'text-[var(--dither-ink)] font-medium'
-                              : 'text-[var(--muted-foreground)]'
-                          }`}
-                        >
-                          {c.award}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="self-end">
-                  <VisitorDotMap />
-                </div>
+                        {c.award}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
