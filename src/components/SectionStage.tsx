@@ -37,7 +37,7 @@ export const SectionStage: React.FC<SectionStageProps> = ({ id, children, footer
         </motion.div>
       </div>
       {footer && (
-        <div className="sm:pointer-events-auto sm:absolute sm:inset-x-0 sm:bottom-0">
+        <div className="relative z-20 sm:pointer-events-auto sm:absolute sm:inset-x-0 sm:bottom-0">
           {footer}
         </div>
       )}

@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ExternalLink, X } from 'lucide-react';
 import { MAPMYVISITORS_CONFIG } from '../data/profile';
 import { DotMap, type DotMapArc, type DotMapMarker, type LatLon } from './dither/DotMap';
 
@@ -55,6 +57,16 @@ export const VisitorDotMap: React.FC = () => {
   const [mapPoints, setMapPoints] = useState<LatLon[]>([]);
   const [statsLink, setStatsLink] = useState<string>(MAPMYVISITORS_CONFIG.statsUrl);
   const [visitText, setVisitText] = useState<string | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalOpen]);
 
   // 1. Mount official MapMyVisitors tracking script cleanly offscreen at 300x160
   useEffect(() => {
@@ -236,13 +248,12 @@ export const VisitorDotMap: React.FC = () => {
 
   return (
     <div className="w-[152px] sm:w-[164px] shrink-0">
-      <a
-        href={targetHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={visitText ? `Visitor map: ${visitText}` : 'Open visitor map'}
-        title="View visitor statistics"
-        className="group block rounded-[12px] p-1.5 -m-1.5 transition-colors duration-200 hover:bg-[var(--foreground)]/[0.035]"
+      <button
+        type="button"
+        onClick={() => setModalOpen(true)}
+        aria-label={visitText ? `Open visitor map (${visitText})` : 'Open visitor map'}
+        title="View visitor map"
+        className="group block w-full rounded-[12px] p-1.5 -m-1.5 transition-colors duration-200 hover:bg-[var(--foreground)]/[0.04] cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dither-ink)]"
       >
         <DotMap
           markers={markers}
@@ -259,7 +270,82 @@ export const VisitorDotMap: React.FC = () => {
             {visitText}
           </div>
         )}
-      </a>
+      </button>
+
+      {/* In-page full-size DotMap lightbox portaled to body so it sits cleanly above Navbar */}
+      {modalOpen &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Visitor world map"
+            onClick={() => setModalOpen(false)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 sm:p-8 backdrop-blur-sm cursor-zoom-out"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-3xl rounded-[20px] border border-[var(--border-strong)] bg-[var(--background)]/96 p-5 sm:p-7 shadow-2xl cursor-default"
+            >
+              <div className="flex items-center justify-between gap-4 pb-5">
+                <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                  <span className="h-2 w-2 rounded-full bg-[var(--dither-ink)]" />
+                  <span className="font-semibold text-[var(--foreground)]">Visitor Map</span>
+                  {visitText && (
+                    <>
+                      <span className="text-[var(--muted-foreground)]/40">·</span>
+                      <span className="tabular-nums text-[var(--muted-foreground)]">{visitText}</span>
+                    </>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <a
+                    href={targetHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--pill-border)] bg-[var(--pill-bg)] px-2.5 font-mono text-[11px] text-[var(--muted-foreground)] hover:border-[var(--dither-ink)]/55 hover:text-[var(--dither-ink)] transition-colors"
+                  >
+                    <span>MapMyVisitors</span>
+                    <ExternalLink className="h-3 w-3 opacity-70" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setModalOpen(false)}
+                    aria-label="Close visitor map"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition-colors"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="py-2">
+                <DotMap
+                  markers={markers}
+                  arcs={arcs}
+                  columns={156}
+                  shape="square"
+                  halo={15}
+                  color="var(--dither-grey)"
+                  accent="var(--dither-ink)"
+                  title="Visitor world map"
+                />
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[var(--muted-foreground)]/75">
+                <span>
+                  {visitorGeo?.city || visitorGeo?.country
+                    ? `Current visit: ${[visitorGeo.city, visitorGeo.country].filter(Boolean).join(', ')}`
+                    : 'Home node: Shanghai, China'}
+                </span>
+                <span className="tabular-nums">
+                  {markers.length} active {markers.length === 1 ? 'region' : 'regions'}
+                </span>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* Offscreen 300x160 MapMyVisitors mount isolated from focus & layout anchoring */}
       <div
