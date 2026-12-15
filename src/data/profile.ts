@@ -78,15 +78,11 @@ export const PROFILE = {
 };
 
 /**
- * MapMyVisitors visitor tracking configuration.
- * Register https://geshang777.github.io/ at https://mapmyvisitors.com/
- * and paste the `d=` token from the generated embed script here.
+ * Reliable visitor counter configuration (Vercount / Busuanzi v2 edge API).
+ * Tracks real Pageviews (PV) and Unique Visitors (UV) for geshang777.github.io.
  */
-export const MAPMYVISITORS_CONFIG = {
-  /** The `d=` parameter from //mapmyvisitors.com/map.js?d=YOUR_TOKEN */
-  siteId: 'BXo3GoewnpTA9BKUKvfzsqDZLEdTwGm85_YzX0vYduY',
-  /** Direct MapMyVisitors public stats page URL */
-  statsUrl: 'https://mapmyvisitors.com/web/1ca1f',
+export const VISITOR_COUNTER_CONFIG = {
+  siteUrl: 'https://geshang777.github.io/',
 };
 
 export const PUBLICATIONS: Publication[] = [
